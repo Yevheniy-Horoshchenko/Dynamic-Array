@@ -1,0 +1,3 @@
+/Users/jjtech/projects/Dynamic Array/build/CMakeFiles/DynamicArray.dir
+/Users/jjtech/projects/Dynamic Array/build/CMakeFiles/edit_cache.dir
+/Users/jjtech/projects/Dynamic Array/build/CMakeFiles/rebuild_cache.dir
