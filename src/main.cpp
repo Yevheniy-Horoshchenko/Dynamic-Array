@@ -51,6 +51,10 @@ class DynamicArray {
 
             std::cout << "] " << "cap: " << capacity_ << " size: " << size_ << '\n';
         }
+
+        int& operator[](std::size_t index) {
+            return data_[index];
+        }
 };
 
 int main()
@@ -59,7 +63,13 @@ int main()
 
     array.push_back(100);
 
-    array.print();
+    std::cout << array[0];
 
+    array[0] = 33;
+
+    std::cout << array[0];
+
+    array.print();
+    
     return 0;
 }
