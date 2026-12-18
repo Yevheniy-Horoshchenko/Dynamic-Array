@@ -1,0 +1,84 @@
+#include "DynamicArray.h"
+
+void DynamicArray::push_back(int num) {
+    if (size_ == capacity_) {
+       relocateArray();
+    }
+
+    data_[size_] = num;
+
+    ++size_;
+}
+
+void DynamicArray::pop_back() {
+    if (size_ > 0) {
+        --size_;
+    }
+}
+
+void DynamicArray::insert(std::size_t index, int value) {
+    if (index > size_) {
+        return;
+    }
+
+    if (size_ == capacity_) {
+       relocateArray();
+    }
+
+    for (std::size_t i = size_; i > index; i--) {
+        data_[i] = data_[i - 1];
+    }
+
+    data_[index] = value;
+    ++size_;
+}
+
+void DynamicArray::relocateArray() {
+    std::size_t new_capacity = capacity_ == 0 ? 1 : 2 * capacity_;
+
+    int* new_data = new int[new_capacity];
+
+    for (std::size_t i = 0; i < size_; i++) {
+        new_data[i] = data_[i];
+    }
+
+    delete[] data_;
+
+    capacity_ = new_capacity;
+    data_ = new_data;
+}
+
+void DynamicArray::print() {
+    std::cout << '[';
+
+    for (std::size_t i = 0; i < size_; i++) {
+        std::cout << data_[i];
+        if (i + 1 < size_) {
+            std::cout << ", ";
+        }
+    }
+
+    std::cout << "] " << "cap: " << capacity_ << " size: " << size_ << '\n';
+}
+
+int& DynamicArray::operator[](std::size_t index) {
+    return data_[index];
+}
+
+void DynamicArray::erase(std::size_t index) {
+    if (index >= size_) {
+        throw std::out_of_range("Index out of range");
+
+        return;
+    }
+
+    for (size_t i = index; i < size_ - 1; ++i) {
+        data_[i] = data_[i + 1];
+    }
+
+    --size_;
+}
+
+DynamicArray::~DynamicArray() {
+    delete[] data_;
+}
