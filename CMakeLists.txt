@@ -7,6 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(DynamicArray
     src/main.cpp
+    DynamicArray.cpp
+    DynamicArray.h
 )
 
 target_include_directories(DynamicArray PRIVATE include)
