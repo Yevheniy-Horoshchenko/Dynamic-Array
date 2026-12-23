@@ -10,29 +10,13 @@ int main()
 
     array.print();
 
-    array.insert(1, 34);
+    DynamicArray copyArray = array;
 
-    array.print();
+    copyArray.print();
 
-    array.insert(2, 66);
+    copyArray.push_back(5);
 
-    array.print();
-
-    array.insert(3, 78);
-
-    array.print();
-
-    array.push_back(55);
-
-    array.print();
-
-    array.insert(7, 88);
-
-    array.print();
-
-    array.erase(2);
-
-    array.print();
+    copyArray.print();
     
     return 0;
 }
