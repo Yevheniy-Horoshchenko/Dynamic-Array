@@ -1,5 +1,7 @@
 #include "DynamicArray.h"
 
+DynamicArray::DynamicArray() { }
+
 void DynamicArray::push_back(int num) {
     if (size_ == capacity_) {
        relocateArray();
@@ -58,7 +60,7 @@ void DynamicArray::print() {
         }
     }
 
-    std::cout << "] " << "cap: " << capacity_ << " size: " << size_ << '\n';
+    std::cout << "] " << " size: " << size_ << " cap: " << capacity_ << '\n';
 }
 
 int& DynamicArray::operator[](std::size_t index) {
@@ -77,6 +79,21 @@ void DynamicArray::erase(std::size_t index) {
     }
 
     --size_;
+}
+
+DynamicArray::DynamicArray(const DynamicArray& original) {
+    if (original.capacity_ > 0) {
+        int* new_data = new int[original.capacity_];
+
+        for (std::size_t i = 0; i < original.size_; i++) {
+            new_data[i] = original.data_[i];
+        }
+
+        size_ = original.size_;
+        capacity_ = original.capacity_;
+
+        data_ = new_data;
+    }
 }
 
 DynamicArray::~DynamicArray() {
