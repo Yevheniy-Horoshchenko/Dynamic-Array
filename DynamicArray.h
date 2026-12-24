@@ -14,6 +14,7 @@ class DynamicArray {
         void insert(std::size_t index, int value);
         void relocateArray();
         int& operator[](std::size_t index);
+        DynamicArray& operator=(const DynamicArray& original);
         void print();
         void erase(std::size_t index);
         DynamicArray(const DynamicArray& original);

@@ -67,6 +67,27 @@ int& DynamicArray::operator[](std::size_t index) {
     return data_[index];
 }
 
+DynamicArray& DynamicArray::operator=(const DynamicArray& other) {
+    if (this == &other) {
+        return *this;
+    }
+
+    size_ = other.size_;
+    capacity_ = other.capacity_;
+
+    int* new_data = new int[capacity_];
+
+    for (std::size_t i = 0; i < size_; i++) {
+        new_data[i] = other.data_[i];
+    }
+
+    delete[] data_;
+
+    data_ = new_data;
+
+    return *this;
+}
+
 void DynamicArray::erase(std::size_t index) {
     if (index >= size_) {
         throw std::out_of_range("Index out of range");
