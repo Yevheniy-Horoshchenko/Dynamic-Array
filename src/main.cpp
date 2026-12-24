@@ -10,13 +10,11 @@ int main()
 
     array.print();
 
-    DynamicArray copyArray = array;
+   DynamicArray new_array;
 
-    copyArray.print();
+   new_array = array;
 
-    copyArray.push_back(5);
-
-    copyArray.print();
+   new_array.print();
     
     return 0;
 }
