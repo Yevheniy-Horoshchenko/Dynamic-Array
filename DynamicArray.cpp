@@ -117,6 +117,33 @@ DynamicArray::DynamicArray(const DynamicArray& original) {
     }
 }
 
+DynamicArray::DynamicArray(DynamicArray&& other) noexcept
+    : data_(other.data_),
+      size_(other.size_),
+      capacity_(other.capacity_) {
+    other.data_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+}
+
+DynamicArray& DynamicArray::operator=(DynamicArray&& other) noexcept {
+    if (this == &other) {
+        return *this;
+    }
+
+    delete[] data_;
+
+    data_ = other.data_;
+    size_ = other.size_;
+    capacity_ = other.capacity_;
+
+    other.data_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return *this;
+}
+
 DynamicArray::~DynamicArray() {
     delete[] data_;
 }
