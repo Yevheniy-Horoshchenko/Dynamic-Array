@@ -18,5 +18,7 @@ class DynamicArray {
         void print();
         void erase(std::size_t index);
         DynamicArray(const DynamicArray& original);
+        DynamicArray(DynamicArray&& other) noexcept;
+        DynamicArray& operator=(DynamicArray&& other) noexcept;
         ~DynamicArray();
 };
